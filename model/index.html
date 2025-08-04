@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construction Estimator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="main-container">
+    <h1>🏗️ Construction Estimator</h1>
+
+    <!-- Upload Section -->
+    <div class="card upload-card">
+      <h2>📤 Upload 3D Model (.glb)</h2>
+      <input type="file" id="fileInput" accept=".glb,.gltf" />
+      <button id="resetBtn">🔄 Reset Scene</button>
+    </div>
+
+    <!-- 3D Viewer -->
+    <div class="viewer-card">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <!-- Inputs + Output -->
+    <div class="flex-container">
+      <!-- Manual Input Section -->
+      <div class="card input-card">
+        <h2>✍️ Manual Input</h2>
+        <div class="input-grid">
+          <input type="number" id="length" placeholder="Length (m)" />
+          <input type="number" id="width" placeholder="Width (m)" />
+          <input type="number" id="height" placeholder="Height (m)" />
+          <input type="number" id="brickPrice" placeholder="Price/Brick ₹" />
+          <input type="number" id="cementPrice" placeholder="Price/Cement Bag ₹" />
+          <input type="number" id="sandPrice" placeholder="Price/Sand Ton ₹" />
+        </div>
+        <button id="manualCalc">🧮 Calculate</button>
+      </div>
+
+      <!-- Result Output -->
+      <div id="info" class="card result-card">
+        <h2>📊 Estimation Result</h2>
+        <p>Upload a model or enter values to see the result here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Loading 3D Model...</p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
